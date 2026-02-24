@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Good Luck Vaikaaaa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0d0d0d;
+            --text-color: #f2f2f2;
+            --accent-color: #ffffff;
+            --muted-text: #666666;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            cursor: none; /* Hide default cursor */
+        }
+
+        /* Grainy Overlay Effect */
+        .noise {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+            opacity: 0.04;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+        }
+
+        /* Floral Background Elements */
+        .floral-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+            opacity: 0.6;
+        }
+
+        .flower {
+            position: absolute;
+            filter: blur(2px);
+            animation: float-flower 20s infinite ease-in-out;
+        }
+
+        @keyframes float-flower {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(30px, -50px) rotate(10deg); }
+            66% { transform: translate(-20px, 20px) rotate(-10deg); }
+        }
+
+        /* Custom Cursor */
+        #cursor {
+            position: fixed;
+            width: 8px;
+            height: 8px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 10000;
+            mix-blend-mode: difference;
+        }
+
+        #cursor-follower {
+            position: fixed;
+            width: 40px;
+            height: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.15s ease-out, width 0.3s, height 0.3s;
+        }
+
+        /* Typography Styling */
+        .hero-text {
+            line-height: 0.85;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+        }
+
+        .line-parent {
+            overflow: hidden;
+        }
+
+        .line-child {
+            display: block;
+            transform: translateY(110%);
+            transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+
+        .reveal .line-child {
+            transform: translateY(0%);
+        }
+
+        /* Ticker / Marquee */
+        .marquee {
+            width: 100vw;
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 20px 0;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            background: rgba(13, 13, 13, 0.8);
+            backdrop-filter: blur(10px);
+        }
+
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 20s linear infinite;
+        }
+
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 100px 5%;
+            min-height: 50vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .grid-item {
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 40px;
+            transition: background 0.3s ease;
+            background: rgba(13, 13, 13, 0.4);
+            backdrop-filter: blur(5px);
+        }
+
+        .grid-item:hover {
+            background: rgba(255,255,255,0.03);
+        }
+
+        /* Corner Labels */
+        .corner-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--muted-text);
+        }
+
+        /* Grid background */
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(to right, rgba(255,255,255,0.01) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255,255,255,0.01) 1px, transparent 1px);
+            background-size: 80px 80px;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.7rem;
+            opacity: 0.5;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, 0); opacity: 0.3; }
+            50% { transform: translate(-50%, 10px); opacity: 0.8; }
+        }
+
+        /* Smooth Reveal on Scroll */
+        .reveal-on-scroll {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal-on-scroll.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="reveal">
+
+    <div class="noise"></div>
+    <div class="grid-bg"></div>
+
+    <!-- Floral Background -->
+    <div class="floral-container" id="floral-bg">
+        <!-- SVGs will be injected here via JS for variety -->
+    </div>
+    
+    <!-- Custom Cursor -->
+    <div id="cursor"></div>
+    <div id="cursor-follower"></div>
+
+    <!-- Hero Section -->
+    <section class="h-screen relative flex items-center justify-center">
+        <div class="absolute top-10 left-10 corner-label">System.init(Success)</div>
+        <div class="absolute top-10 right-10 corner-label">VAIKAAA_CORE_V2</div>
+        
+        <div class="text-center z-10 px-6">
+            <div class="line-parent mb-4">
+                <p class="line-child text-xs tracking-[0.5em] uppercase text-[#666]">Level: Candidate 001</p>
+            </div>
+            
+            <div class="line-parent">
+                <h1 class="line-child hero-text text-7xl md:text-9xl font-black mb-2" style="transform: translateY(0);">
+                    GOOD LUCK
+                </h1>
+            </div>
+            
+            <div class="line-parent">
+                <h1 class="line-child hero-text text-5xl md:text-7xl font-black opacity-40">
+                    FOR EXAMS
+                </h1>
+            </div>
+
+            <div class="line-parent mt-8">
+                <p class="line-child text-lg md:text-xl font-light tracking-widest italic text-white/60">
+                    — vaikaaaa —
+                </p>
+            </div>
+        </div>
+
+        <div class="scroll-indicator uppercase tracking-[0.3em]">Scroll for protocol</div>
+    </section>
+
+    <!-- Ticker Section -->
+    <div class="marquee">
+        <div class="marquee-content">
+            <span class="text-4xl md:text-6xl font-black uppercase mx-8">Stay Focused • </span>
+            <span class="text-4xl md:text-6xl font-black uppercase mx-8 opacity-30">Trust The Process • </span>
+            <span class="text-4xl md:text-6xl font-black uppercase mx-8">No Stress • </span>
+            <span class="text-4xl md:text-6xl font-black uppercase mx-8 opacity-30">Keep Pushing • </span>
+            <span class="text-4xl md:text-6xl font-black uppercase mx-8">Stay Focused • </span>
+            <span class="text-4xl md:text-6xl font-black uppercase mx-8 opacity-30">Trust The Process • </span>
+            <span class="text-4xl md:text-6xl font-black uppercase mx-8">No Stress • </span>
+            <span class="text-4xl md:text-6xl font-black uppercase mx-8 opacity-30">Keep Pushing • </span>
+        </div>
+    </div>
+
+    <!-- Advice Grid -->
+    <section>
+        <div class="mb-20 reveal-on-scroll">
+            <h2 class="text-xs uppercase tracking-[0.6em] text-[#666] mb-4">Exam Protocol</h2>
+            <h3 class="text-4xl md:text-6xl font-bold hero-text">The Mission</h3>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-l border-t border-white/10">
+            <div class="grid-item reveal-on-scroll">
+                <span class="text-xs text-[#666] block mb-6">01</span>
+                <h4 class="text-xl font-bold mb-4 uppercase tracking-tighter">Maintain Composure</h4>
+                <p class="text-sm text-white/50 leading-relaxed font-light">The paper is just a set of questions you've already seen in different forms. Breathe, read, and execute.</p>
+            </div>
+            <div class="grid-item reveal-on-scroll">
+                <span class="text-xs text-[#666] block mb-6">02</span>
+                <h4 class="text-xl font-bold mb-4 uppercase tracking-tighter">Time Management</h4>
+                <p class="text-sm text-white/50 leading-relaxed font-light">Every minute counts. Don't get stuck on the hurdles; jump them and come back later if needed.</p>
+            </div>
+            <div class="grid-item reveal-on-scroll">
+                <span class="text-xs text-[#666] block mb-6">03</span>
+                <h4 class="text-xl font-bold mb-4 uppercase tracking-tighter">Precision Over Speed</h4>
+                <p class="text-sm text-white/50 leading-relaxed font-light">Accuracy is your primary weapon. Double-check your calculations and your logic. You know this.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Mid Quote -->
+    <section class="bg-white text-black min-h-[60vh] flex items-center justify-center text-center">
+        <div class="reveal-on-scroll px-4">
+            <p class="text-xs uppercase tracking-[0.4em] mb-10 opacity-60">Internal Log</p>
+            <h2 class="text-4xl md:text-7xl font-black hero-text leading-[0.9]">
+                YOU DID THE WORK.<br>NOW OWN THE MOMENT.
+            </h2>
+        </div>
+    </section>
+
+    <!-- Footer / Closing -->
+    <section class="text-center py-40 border-t border-white/10">
+        <div class="reveal-on-scroll">
+            <h2 class="text-8xl md:text-[12rem] font-black hero-text opacity-10 mb-[-2rem] md:mb-[-4rem]">CRUSH IT</h2>
+            <h3 class="text-4xl md:text-6xl font-bold mb-10">VAIKAAAA</h3>
+            <p class="text-[#666] text-sm tracking-[0.2em] uppercase">Best of luck with everything.</p>
+            
+            <div class="mt-20 flex justify-center gap-10 opacity-30">
+                <div class="corner-label">Focus: ON</div>
+                <div class="corner-label">Stress: OFF</div>
+                <div class="corner-label">Aim: TOP</div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const flowerIcons = {
+            rose: `
+                <svg width="100" height="100" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="30" fill="url(#rose-grad)" />
+                    <path d="M50 20C60 20 70 30 70 50C70 70 60 80 50 80C40 80 30 70 30 50C30 30 40 20 50 20Z" fill="url(#rose-inner)" opacity="0.8"/>
+                    <defs>
+                        <radialGradient id="rose-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 50) rotate(90) scale(30)">
+                            <stop offset="0" stop-color="#ff4d6d"/>
+                            <stop offset="1" stop-color="#800f2f"/>
+                        </radialGradient>
+                        <radialGradient id="rose-inner" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(50 50) rotate(90) scale(20)">
+                            <stop offset="0" stop-color="#ff758f"/>
+                            <stop offset="1" stop-color="#590d22"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            `,
+            lily: `
+                <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M60 10C70 40 110 60 60 110C10 60 50 40 60 10Z" fill="url(#lily-grad)" />
+                    <path d="M10 60C40 70 60 110 110 60C60 10 70 50 10 60Z" fill="url(#lily-grad)" opacity="0.7"/>
+                    <circle cx="60" cy="60" r="8" fill="#fee440" />
+                    <defs>
+                        <radialGradient id="lily-grad" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(60 60) rotate(90) scale(50)">
+                            <stop offset="0" stop-color="#ffffff"/>
+                            <stop offset="1" stop-color="#caf0f8"/>
+                        </radialGradient>
+                    </defs>
+                </svg>
+            `
+        };
+
+        function createFloralBackground() {
+            const container = document.getElementById('floral-bg');
+            const flowerCount = 12;
+
+            for (let i = 0; i < flowerCount; i++) {
+                const flowerDiv = document.createElement('div');
+                flowerDiv.className = 'flower';
+                
+                const type = Math.random() > 0.5 ? 'rose' : 'lily';
+                flowerDiv.innerHTML = flowerIcons[type];
+                
+                // Random positioning
+                const top = Math.random() * 100;
+                const left = Math.random() * 100;
+                const size = 50 + Math.random() * 150;
+                const duration = 15 + Math.random() * 15;
+                const delay = Math.random() * -20;
+
+                flowerDiv.style.top = `${top}%`;
+                flowerDiv.style.left = `${left}%`;
+                flowerDiv.style.width = `${size}px`;
+                flowerDiv.style.height = `${size}px`;
+                flowerDiv.style.animationDuration = `${duration}s`;
+                flowerDiv.style.animationDelay = `${delay}s`;
+                
+                container.appendChild(flowerDiv);
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const cursor = document.getElementById('cursor');
+            const follower = document.getElementById('cursor-follower');
+            
+            createFloralBackground();
+
+            // Cursor movement
+            document.addEventListener('mousemove', (e) => {
+                const x = e.clientX;
+                const y = e.clientY;
+                
+                cursor.style.left = x + 'px';
+                cursor.style.top = y + 'px';
+                
+                // Slight delay for follower
+                setTimeout(() => {
+                    follower.style.left = (x - 20) + 'px';
+                    follower.style.top = (y - 20) + 'px';
+                }, 50);
+            });
+
+            // Reveal on Scroll Logic
+            const observerOptions = { threshold: 0.1 };
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('.reveal-on-scroll').forEach(el => observer.observe(el));
+
+            // Custom hover effects
+            document.querySelectorAll('h1, h2, h3, .grid-item, .marquee').forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    follower.style.transform = 'scale(2)';
+                    follower.style.background = 'rgba(255,255,255,0.1)';
+                });
+                item.addEventListener('mouseleave', () => {
+                    follower.style.transform = 'scale(1)';
+                    follower.style.background = 'transparent';
+                });
+            });
+
+            // Initial reveal of hero lines
+            setTimeout(() => {
+                document.querySelectorAll('.line-child').forEach(el => {
+                    el.style.transform = 'translateY(0)';
+                });
+            }, 100);
+        });
+    </script>
+</body>
+</html>
